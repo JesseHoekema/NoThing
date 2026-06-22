@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoThing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Idle Time Tracker</p>
+          <h1>NoThing.</h1>
+        </div>
+        <div class="toolbar">
+          <button class="button secondary" id="pause-button" type="button">
+            Pause
+          </button>
+          <button
+            class="icon-button"
+            id="close-button"
+            type="button"
+            title="Hide window"
+          >
+            <span>×</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="timer-card">
+          <div class="status-row">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Active</span>
+          </div>
+          <div class="timer" id="timer">00:00</div>
+          <p class="diagnostic" id="diagnostic">
+            Tracking starts when you are idle or on the desktop.
+          </p>
+        </div>
+
+        <div class="score-grid">
+          <article class="metric">
+            <span>Longest Session</span>
+            <strong id="longest-session">0s</strong>
+          </article>
+          <article class="metric">
+            <span>Best Day</span>
+            <strong id="best-day">0s</strong>
+          </article>
+          <article class="metric">
+            <span>Desktop</span>
+            <strong id="desktop-share">0%</strong>
+          </article>
+          <article class="metric">
+            <span>Away</span>
+            <strong id="absent-share">0%</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <h2>History</h2>
+              <p>Daily idle time, saved locally.</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="History views">
+              <button class="tab-button active" data-tab="history" type="button">
+                History
+              </button>
+              <button class="tab-button" data-tab="streaks" type="button">
+                Streaks
+              </button>
+            </div>
+          </div>
+          <div class="tab-panel active" id="history-tab">
+            <div class="history-chart" id="history-chart"></div>
+          </div>
+          <div class="tab-panel" id="streaks-tab">
+            <div class="streak-summary">
+              <div>
+                <span>Current Streak</span>
+                <strong id="current-streak">0 days</strong>
+              </div>
+              <div>
+                <span>Best Streak</span>
+                <strong id="best-streak">0 days</strong>
+              </div>
+              <div>
+                <span>Today</span>
+                <strong id="streak-today">Not reached</strong>
+              </div>
+            </div>
+            <p class="streak-note" id="streak-note">
+              A streak day starts after 10 minutes of tracked idle or desktop time.
+            </p>
+            <div class="streak-days" id="streak-days"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live Signal</h2>
+              <p>What the tracker is seeing right now.</p>
+            </div>
+          </div>
+          <dl class="signal-list">
+            <div>
+              <dt>Reason</dt>
+              <dd id="reason">Active</dd>
+            </div>
+            <div>
+              <dt>Idle</dt>
+              <dd id="idle">0s</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Achievements</h2>
+              <p>Milestones for idle time tracked today.</p>
+            </div>
+          </div>
+          <div class="achievements" id="achievements"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Settings</h2>
+              <p>Choose when away time should start counting.</p>
+            </div>
+          </div>
+          <label class="field">
+            <span>Away threshold</span>
+            <input id="idle-threshold" min="1" max="120" type="range" />
+            <strong id="idle-threshold-label">5s</strong>
+          </label>
+          <label class="switch-row">
+            <span>Launch at login</span>
+            <input id="launch-login" type="checkbox" />
+          </label>
+        </article>
+
+        <article class="panel session-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Today's Sessions</h2>
+              <p>Recent periods that counted toward today.</p>
+            </div>
+          </div>
+          <div class="sessions" id="sessions"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

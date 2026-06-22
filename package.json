@@ -1,0 +1,23 @@
+{
+  "name": "nothing",
+  "version": "1.0.0",
+  "description": "A macOS menu bar app for tracking idle and desktop time.",
+  "main": "src/main/main.js",
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/main/main.js && node --check src/main/storage.js && node --check src/main/tracker.js && node --check src/renderer/app.js",
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "macos",
+    "menubar",
+    "idle-tracking"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "active-win": "^8.2.1",
+    "electron": "^42.4.1"
+  }
+}
